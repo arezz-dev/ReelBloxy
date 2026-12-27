@@ -3,9 +3,8 @@
 export const NEWS=[
   {date:'2026-12-27',title:'Design your own character',text:'Tap to choose the hair, clothes and voice. Watch them move in 3D.',go:'#studio'},
   {date:'2026-12-27',title:'New worlds and moves',text:'8 new backgrounds, 24 new moves, and magic hands, shields and portals.',go:'#wordbox'},
-  {date:'2026-12-27',title:'Use your own voice',text:'Read your story aloud and your voice is in the video. A subscriber asked for this.',go:'#make'},
-  {date:'2026-12-24',title:'Fight scenes',text:'Punches, kicks, beams and slow motion.',go:'#guide'},
-  {date:'2026-12-22',title:'Make a 3D game',text:'Build a chase game and share it with a link.',go:'game/'}]
+  {date:'2026-12-27',title:'Use your own voice',text:'Read your story aloud and your voice is in the video.',go:'#make'},
+  {date:'2026-12-24',title:'Fight scenes',text:'Punches, kicks, beams and slow motion.',go:'#guide'}]
 const box=document.getElementById('news'),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
 const day=d=>new Date(d+'T12:00:00').toLocaleDateString('en',{month:'short',day:'numeric'})
 if(box&&NEWS.length){const id=NEWS[0].date+NEWS[0].title;let seen='';try{seen=localStorage.getItem('spiritreel.news')||''}catch{}

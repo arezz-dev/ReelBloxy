@@ -1,5 +1,5 @@
 import {VIDEOS,HOURS,SOURCE} from './config.js'
-import {hit,used as usedOnce,gate,ask as review,askSubscribe} from './review.js'
+import {hit,used as usedOnce,gate,ask as review} from './review.js'
 import {setupRecorder} from './record.js'
 import * as maker from './maker.js'
 const {make,previews,canMake,warm=()=>{},early,VOICE_MB=92,PHONE,readStory,direct,time,Stopped}=maker
@@ -62,7 +62,7 @@ for(const k of ['ask','askfight','askown','look'])$(k)?.addEventListener('click'
 let step='',told=0;addEventListener('pagehide',()=>{if(busy&&step)hit('left-while-'+step,'Left the page: '+step)})
 const NAME=document.title,tab=t=>document.title=t?t+' | SpiritReels':NAME
 $('go').onclick=async()=>{if(!$('story').value.trim())return say('Write a story first.',true);if(!room())return limits();if(mine.recording())return say('Finish your recording first.',true);try{const r=readStory(full());direct(r.lines,r.chars)}catch(e){return say(e.message,true)}
-  if(!await gate())return say('Give a star rating to make your next video.');const voice=await mine.take();lock(true);$('early').textContent='';if(!voice.full)warm();await askSubscribe();hit('make-video','Pressed Make my video');bar(0);$('done').hidden=true;const t0=performance.now();let p0=0,wake=null,live=null
+  if(!await gate())return say('Give a star rating to make your next video.');const voice=await mine.take();lock(true);$('early').textContent='';if(!voice.full)warm();hit('make-video','Pressed Make my video');bar(0);$('done').hidden=true;const t0=performance.now();let p0=0,wake=null,live=null
   const next=s=>{if(step!==s){step=s;hit('step-'+s,'Reached: '+s)}},seen=c=>{if(!live){live=document.createElement('canvas');live.width=270;live.height=480;show(live);$('stage').scrollIntoView({block:'nearest',behavior:'smooth'})}live.getContext('2d').drawImage(c,0,0,270,480)}
   const lost=()=>say('No internet connection. The download goes on when you are back online.',true);addEventListener('offline',lost)
   try{const file=$('music').files[0];let own;if(file){say('Reading your music…');const x=new OfflineAudioContext(2,1,48000);let b;try{b=await x.decodeAudioData(await file.arrayBuffer())}catch{throw Error('That music file could not be read. Use an MP3, M4A or WAV file.')}own=[...Array(Math.min(2,b.numberOfChannels)).keys()].map(c=>b.getChannelData(c).slice(0,48000*240))}
@@ -189,6 +189,6 @@ const nice=(k,x)=>k==='do'?moveName(x):x.replace(/[:@]/g,' ')
 for(const [n,k,v] of GROUPS){const d=document.createElement('div'),h=document.createElement('h3'),r=document.createElement('div');h.textContent=n;for(const x of v){const b=document.createElement('button');b.type='button';const t=el2('span',nice(k,x));if(k==='place'){const i=PLACES.indexOf(x),pic=el2('i','');pic.style.backgroundPosition=`${i%5*25}% ${Math.floor(i/5)*50}%`;b.className='pic';b.append(pic)}b.append(t);b.onclick=()=>{put(k,k==='fx'?forMe(x):x);t.textContent='Added';setTimeout(()=>t.textContent=nice(k,x),700)};r.append(b)}d.append(h,r);if(k==='who')whoBox=r;$('words').append(d)}
 studio=setupStudio({story:$('story'),changed(){store.set('mine',true);typed();people()},addMove(a){put('do',a)},goPreview(){$('make').scrollIntoView({behavior:'smooth'});if(!busy)$('look').click()}});people()
 // On GitHub Pages the source link points at the repository by itself.
-if(SOURCE)$('source').href=SOURCE;const gh=location.hostname.match(/^([\w-]+)\.github\.io$/);if(gh){const r=location.pathname.split('/')[1]||location.hostname;$('source').href=`https://github.com/${gh[1]}/${r}`}
+if(SOURCE)document.getElementById('source')?.setAttribute('href',SOURCE)
 // the sample video only plays while it can be seen
 {const v=document.querySelector('video.phone');if(v)new IntersectionObserver(([e])=>{if(e.isIntersecting)v.play().catch(()=>{});else v.pause()},{threshold:.1}).observe(v)}
