@@ -1,0 +1,8 @@
+{
+  "name": "spiritreels",
+  "private": true,
+  "scripts": {
+    "build": "node -e \"require('fs').mkdirSync('dist',{recursive:true})\" && node -e \"require('fs').cpSync('.','dist',{recursive:true,filter:s=>!/node_modules|dist|test/.test(s)})\"",
+    "start": "npx --yes serve dist"
+  }
+}
